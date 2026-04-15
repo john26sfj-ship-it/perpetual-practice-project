@@ -1,0 +1,25 @@
+import { useState } from "react";
+import { useNameContext } from "../state/NameContext";
+
+export default function NameElement() {
+    const {name, handler} = useNameContext();
+    const [inputValue, setInputValue] = useState("")
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        handler(inputValue);
+    }
+
+    return (
+        <>
+            <form onSubmit={handleSubmit}>
+                <input type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                />
+                <button type="submit">Submit</button>
+            </form>
+            <h2>Username: {name}</h2>
+        </>
+    )
+}
