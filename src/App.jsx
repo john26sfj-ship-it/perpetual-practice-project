@@ -11,8 +11,10 @@ function App() {
 
   return (
     <>
-      <h1>App: {count}</h1>
-      <CountUp />
+      <div>
+        <h1>App: {count}</h1>
+        <CountUp />
+      </div>
       <GetAvatar />
       <NameElement />
     </>
